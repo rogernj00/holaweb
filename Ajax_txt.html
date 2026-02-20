@@ -31,18 +31,41 @@
             padding: 10px;
             margin-bottom: 10px;
             font-size: 16px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
     <div id="menu">
-        <button>Quevedo</button>
-        <button>Góngora</button>
-        <button>Cervantes</button>
+        <button onclick="cargarTXT('quevedo.txt')">Quevedo</button>
+        <button onclick="cargarTXT('gongora.txt')">Góngora</button>
+        <button onclick="cargarTXT('cervantes.txt')">Cervantes</button>
     </div>
 
-    <div id="content"></div>
+    <div id="content">Haz clic en un autor para cargar su texto.</div>
+
+    <script>
+        function cargarTXT(archivo) {
+            let rest = new XMLHttpRequest();
+
+            rest.onreadystatechange = function () {
+                if (rest.readyState === 4) {
+                    if (rest.status === 200) {
+                        document.getElementById("content").innerHTML = rest.responseText;
+                    } else {
+                        document.getElementById("content").innerHTML = 
+                            "Error: no se pudo cargar el archivo (" + rest.status + ")";
+                    }
+                }
+            };
+
+            // para no usar cache
+
+            rest.open("GET", archivo + "?nocache=" + Math.random(), true);
+            rest.send();
+        }
+    </script>
 
 </body>
 </html>
